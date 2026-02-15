@@ -1,0 +1,15 @@
+<p>Username: {{ user.username }}</p>
+<p>Name: {{ user.firstname }} {{ user.lastname }}</p>
+<p>Email: {{ user.email }}</p>
+<p>Address: {{ user.address }}</p>
+
+<form method="POST" action="/upload/{{ user.username }}" enctype="multipart/form-data">
+<input type="file" name="file">
+<button type="submit">Upload Limerick.txt</button>
+</form>
+
+<p>Word Count: {{ user.word_count }}</p>
+
+{% if user.file_path %}
+<a href="/download/{{ user.username }}">Download File</a>
+{% endif %}
